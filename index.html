@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P – Video Plattform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="logo-row">
+        <button class="icon-btn mobile-only" id="sidebarToggle">☰</button>
+        <div class="brand"><span class="brand-pill">P</span><span>Projekt P</span></div>
+      </div>
+
+      <nav class="nav-section">
+        <a class="nav-item active" href="#" data-view="home">🏠 <span>Startseite</span></a>
+        <a class="nav-item" href="#" data-view="shorts">🎬 <span>Shorts</span></a>
+        <a class="nav-item" href="#" data-view="subs">📺 <span>Abos</span></a>
+      </nav>
+
+      <div class="nav-heading">Mein P</div>
+      <nav class="nav-section">
+        <a class="nav-item" href="#" data-view="history">🕘 <span>Verlauf</span></a>
+        <a class="nav-item" href="#" data-view="playlists">📚 <span>Playlists</span></a>
+        <a class="nav-item" href="#" data-view="myvideos">🎥 <span>Meine Videos</span></a>
+        <a class="nav-item" href="#" data-view="watch-later">⏱️ <span>Später ansehen</span></a>
+        <a class="nav-item" href="#" data-view="likes">👍 <span>Videos, die ich mag</span></a>
+      </nav>
+
+      <div class="nav-heading">Erkunden</div>
+      <nav class="nav-section">
+        <a class="nav-item" href="#" data-filter="gaming">🎮 <span>Gaming</span></a>
+        <a class="nav-item" href="#" data-filter="musik">🎵 <span>Musik</span></a>
+        <a class="nav-item" href="#" data-filter="news">📰 <span>Nachrichten</span></a>
+        <a class="nav-item" href="#" data-filter="live">🔴 <span>Live</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn desktop-only" id="sidebarToggleDesktop">☰</button>
+          <div class="brand desktop-only"><span class="brand-pill">P</span><span>Projekt P</span></div>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Suchen" />
+          <button class="search-btn" id="searchBtn">⌕</button>
+        </div>
+        <div class="top-actions">
+          <button class="chip-btn" id="uploadBtn">＋ Erstellen</button>
+          <button class="icon-btn" id="themeToggle" title="Theme wechseln">◐</button>
+          <div class="profile-menu-wrap">
+            <button class="profile-btn" id="profileBtn">
+              <span class="avatar">P</span>
+            </button>
+            <div class="menu hidden" id="profileMenu">
+              <button class="menu-item" data-open="channel">Mein Kanal</button>
+              <button class="menu-item" data-open="settings">Einstellungen</button>
+              <button class="menu-item" data-open="admin">Admin Bereich</button>
+              <button class="menu-item">Abmelden</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="category-row" id="categoryRow">
+        <button class="cat active" data-filter="alle">Alle</button>
+        <button class="cat" data-filter="gaming">Gaming</button>
+        <button class="cat" data-filter="musik">Musik</button>
+        <button class="cat" data-filter="podcasts">Podcasts</button>
+        <button class="cat" data-filter="mixe">Mixe</button>
+        <button class="cat" data-filter="news">Nachrichten</button>
+        <button class="cat" data-filter="live">Live</button>
+        <button class="cat" data-filter="action">Action-Adventures</button>
+        <button class="cat" data-filter="fussball">Fußball</button>
+        <button class="cat" data-filter="tourismus">Tourismus</button>
+        <button class="cat" data-filter="kurzlich">Kürzlich hochgeladen</button>
+        <button class="cat" data-filter="neu">Neu für dich</button>
+      </section>
+
+      <section class="content-view active" id="view-home">
+        <div class="video-grid" id="videoGrid"></div>
+      </section>
+
+      <section class="content-view" id="view-watch">
+        <div class="watch-layout">
+          <div>
+            <div class="fake-player" id="watchPlayer">
+              <div class="player-overlay">▶</div>
+            </div>
+            <h1 class="watch-title" id="watchTitle"></h1>
+            <div class="watch-meta-row">
+              <div class="channel-mini">
+                <span class="avatar small">P</span>
+                <div>
+                  <div><strong id="watchChannel"></strong> <span class="pink-check" id="watchVerified">✔</span></div>
+                  <div class="muted" id="watchSubs"></div>
+                </div>
+              </div>
+              <div class="watch-actions">
+                <button class="pill-action" id="likeBtn">👍 <span id="likeCount">0</span></button>
+                <button class="pill-action" id="dislikeBtn">👎</button>
+                <button class="pill-action">↗ Teilen</button>
+                <button class="pill-action">💾 Speichern</button>
+              </div>
+            </div>
+            <div class="info-box" id="watchInfo"></div>
+
+            <div class="comments-block">
+              <h3>Kommentare</h3>
+              <textarea id="commentInput" placeholder="Schreibe einen Kommentar..."></textarea>
+              <button class="primary-btn" id="commentBtn">Kommentieren</button>
+              <div id="commentsList" class="comments-list"></div>
+            </div>
+          </div>
+
+          <aside>
+            <h3 class="aside-title">Weitere Videos</h3>
+            <div id="relatedVideos" class="related-list"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="channelModal">
+    <div class="modal-card large">
+      <button class="close-btn" data-close="channelModal">✕</button>
+      <div class="channel-banner"></div>
+      <div class="channel-header">
+        <div class="avatar xl">P</div>
+        <div>
+          <h2>ProjektPOfficial <span class="pink-check">✔</span></h2>
+          <p class="muted">@projektp · 12.400 Abonnenten · 18 Videos</p>
+          <p>Das ist die Kanalansicht. Hier landen später echte Uploads, Playlists, Infos und Community-Posts.</p>
+        </div>
+      </div>
+      <div class="channel-tabs">
+        <button class="cat active">Startseite</button>
+        <button class="cat">Videos</button>
+        <button class="cat">Shorts</button>
+        <button class="cat">Playlists</button>
+        <button class="cat">Info</button>
+      </div>
+      <div class="mini-grid" id="channelVideos"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="settingsModal">✕</button>
+      <h2>Einstellungen</h2>
+      <div class="settings-list">
+        <div class="setting-row">
+          <div>
+            <strong>Darstellung</strong>
+            <div class="muted">White oder Dark Mode</div>
+          </div>
+          <div class="toggle-row">
+            <button class="pill-action" id="lightModeBtn">White</button>
+            <button class="pill-action" id="darkModeBtn">Dark</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Benutzername</strong>
+            <div class="muted">Frei wählbar wie bei YouTube</div>
+          </div>
+          <input class="setting-input" value="ProjektPOfficial" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="adminModal">
+    <div class="modal-card xlarge">
+      <button class="close-btn" data-close="adminModal">✕</button>
+      <h2>Admin Bereich</h2>
+      <div class="admin-stats">
+        <div class="stat-card"><strong>1.248</strong><span>Nutzer</span></div>
+        <div class="stat-card"><strong>382</strong><span>Videos</span></div>
+        <div class="stat-card"><strong>47</strong><span>Gemeldete Kommentare</span></div>
+        <div class="stat-card"><strong>24</strong><span>Verifizierte Kanäle</span></div>
+      </div>
+      <div class="admin-grid">
+        <section class="panel">
+          <h3>Nutzer verwalten</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Status</th><th>Aktion</th></tr></thead>
+            <tbody>
+              <tr><td>ProjektPOfficial</td><td><span class="pink-check">✔</span> Verifiziert</td><td><button class="small-btn">Haken entfernen</button></td></tr>
+              <tr><td>SpaceCoder</td><td>Normal</td><td><button class="small-btn">Pinken Haken geben</button></td></tr>
+              <tr><td>PixelLive</td><td>Gebannt</td><td><button class="small-btn">Entbannen</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h3>Videos moderieren</h3>
+          <table>
+            <thead><tr><th>Titel</th><th>Meldungen</th><th>Aktion</th></tr></thead>
+            <tbody>
+              <tr><td>Deepdive Setup Tour</td><td>0</td><td><button class="danger-btn">Video löschen</button></td></tr>
+              <tr><td>Gaming Highlights #12</td><td>3</td><td><button class="danger-btn">Video entfernen</button></td></tr>
+              <tr><td>Tech News Heute</td><td>1</td><td><button class="danger-btn">Ausblenden</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h3>Creator Verifizierung</h3>
+          <div class="admin-actions">
+            <input class="setting-input" placeholder="Benutzername suchen" />
+            <button class="primary-btn">Pinken Haken vergeben</button>
+            <button class="pill-action">Haken entziehen</button>
+          </div>
+          <p class="muted">Hier kommt später die echte Datenbank-Verifizierung rein.</p>
+        </section>
+        <section class="panel">
+          <h3>Weitere Funktionen</h3>
+          <ul class="feature-list">
+            <li>Kommentare löschen</li>
+            <li>Nutzer bannen / entbannen</li>
+            <li>Kanäle hervorheben</li>
+            <li>Startseite kuratieren</li>
+            <li>Trending Bereich pflegen</li>
+            <li>Kategorien verwalten</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="uploadModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="uploadModal">✕</button>
+      <h2>Video hochladen</h2>
+      <div class="upload-box">
+        <div class="upload-placeholder">⤴</div>
+        <p>Ziehe dein Video hierher oder wähle eine Datei aus.</p>
+        <input class="setting-input" placeholder="Titel" />
+        <textarea class="setting-input" rows="4" placeholder="Beschreibung"></textarea>
+        <button class="primary-btn">Upload starten</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
